@@ -1,0 +1,17 @@
+[workspace]
+resolver = "2"
+members = ["crates/engine", "crates/shell"]
+
+[workspace.package]
+edition = "2021"
+license = "MIT OR Apache-2.0"
+authors = ["Paul Frazee"]
+
+# Optimize dependencies even in debug builds — GPU/graphics crates are
+# painfully slow when compiled unoptimized, while we still want fast
+# rebuilds of our own code.
+[profile.dev.package."*"]
+opt-level = 3
+
+[profile.dev]
+opt-level = 1
